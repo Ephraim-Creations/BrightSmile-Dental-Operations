@@ -1,28 +1,26 @@
 {
-  "name": "dental-clinic-system",
-  "version": "1.0.0",
-  "description": "Full-stack Dental Clinic Website and Appointment Management System",
+  "name": "denpedent-dental-care",
+  "version": "2.0.0",
   "private": true,
-  "type": "module",
-  "workspaces": [
-    "client",
-    "server"
-  ],
+  "description": "Denpedent Dental Care — Full-Stack Dental Clinic Website & Admin Operations Portal (100% Vercel-Native Next.js App Router)",
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev",
-    "build": "node scripts/build.js",
-    "start": "node server/dist/index.js",
-    "seed": "npm --prefix server run seed",
-    "test": "npm --prefix server run test"
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.2",
-    "esbuild": "^0.25.0"
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint"
   },
   "dependencies": {
-    "@netlify/aws-lambda-compat": "^2.0.4",
-    "serverless-http": "^4.0.0"
+    "lucide-react": "^0.469.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.9",
+    "@types/node": "^22.13.1",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3"
   }
 }
