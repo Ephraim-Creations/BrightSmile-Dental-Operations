@@ -41,9 +41,20 @@ import type {
 type AdminTab = 'overview' | 'appointments' | 'services' | 'settings';
 
 export const AdminPortal: React.FC = () => {
-  const { user, isAuthenticated, isLoading: authLoading, loginWithPassword, logout, changePassword } =
-    useAuth();
+  const {
+    user,
+    isAuthenticated,
+    isLoading: authLoading,
+    loginWithPassword,
+    logout,
+    changePassword,
+    checkAuth,
+  } = useAuth();
   const { refreshPublicData } = useClinicData();
+
+  useEffect(() => {
+    checkAuth();
+  }, [checkAuth]);
 
   // Login Form State
   const [email, setEmail] = useState('ephraimcreations254@gmail.com');

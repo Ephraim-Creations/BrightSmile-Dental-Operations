@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback } from 'react';
 import { api, setStoredToken } from '@/lib/api-client';
 import type { AdminUserPublic, ClinicSettings, ServiceItem } from '@/lib/types';
 import { AppointmentModal } from './AppointmentModal';
@@ -30,6 +30,7 @@ interface ClinicDataContextType {
   services: ServiceItem[];
   settings: ClinicSettings | null;
   isLoading: boolean;
+  hydratePublicData: (services: ServiceItem[], settings: ClinicSettings) => void;
   refreshPublicData: () => Promise<void>;
 }
 
@@ -49,9 +50,9 @@ export const ClinicProviders: React.FC<{ children: React.ReactNode }> = ({ child
     setIsOpen(false);
   }, []);
 
-  // Auth State
+  // Auth State (only checked on /admin to avoid 401 console noise on public pages)
   const [user, setUser] = useState<AdminUserPublic | null>(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(false);
 
   const checkAuth = useCallback(async () => {
     try {
@@ -96,10 +97,18 @@ export const ClinicProviders: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, []);
 
-  // Public Clinic Data
+  // Public Clinic Data (hydrated from SSR on "/" — zero CLS, zero initial client waterfall)
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
-  const [dataLoading, setDataLoading] = useState(true);
+  const [dataLoading, setDataLoading] = useState(false);
+
+  const hydratePublicData = useCallback(
+    (initialServices: ServiceItem[], initialSettings: ClinicSettings) => {
+      setServices(initialServices);
+      setSettings(initialSettings);
+    },
+    []
+  );
 
   const refreshPublicData = useCallback(async () => {
     try {
@@ -116,11 +125,6 @@ export const ClinicProviders: React.FC<{ children: React.ReactNode }> = ({ child
       setDataLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    checkAuth();
-    refreshPublicData();
-  }, [checkAuth, refreshPublicData]);
 
   return (
     <AuthContext.Provider
@@ -139,6 +143,7 @@ export const ClinicProviders: React.FC<{ children: React.ReactNode }> = ({ child
           services,
           settings,
           isLoading: dataLoading,
+          hydratePublicData,
           refreshPublicData,
         }}
       >

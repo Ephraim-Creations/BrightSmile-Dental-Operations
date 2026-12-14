@@ -51,7 +51,7 @@ export const DenpedentLogo: React.FC<DenpedentLogoProps> = ({
           </span>
           <span
             className={`text-[10px] font-bold tracking-[0.18em] uppercase mt-0.5 ${
-              dark ? 'text-emerald-300' : 'text-emerald-600'
+              dark ? 'text-emerald-300' : 'text-emerald-700'
             }`}
           >
             DENTAL CARE
