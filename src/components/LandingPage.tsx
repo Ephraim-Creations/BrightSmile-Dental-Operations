@@ -391,13 +391,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   />
                   <div className="relative rounded-[2rem] overflow-hidden border-4 border-white shadow-2xl bg-slate-100 aspect-[4/4.6]">
                     <Image
-                      src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80"
+                      src="/images/hero-kenya-clinic.jpg"
                       alt="Confident healthy smile at Denpedent Dental Care Makongeni Thika"
                       fill
                       priority
                       fetchPriority="high"
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                     <div
                       className="absolute inset-0 bg-gradient-to-t from-blue-950/50 via-transparent to-transparent"
@@ -513,26 +513,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 hover:border-blue-400 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="relative h-48 overflow-hidden bg-slate-100">
-                        <Image
-                          src={service.image_url}
-                          alt={service.title}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div
-                          className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"
-                          aria-hidden="true"
-                        />
+                      <div className="relative">
+                        <div className="relative h-48 overflow-hidden bg-slate-100 rounded-t-3xl">
+                          <Image
+                            src={service.image_url}
+                            alt={service.title}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div
+                            className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"
+                            aria-hidden="true"
+                          />
 
-                        {service.price_label && (
-                          <span className="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white text-blue-900 text-xs font-extrabold shadow-sm">
-                            {service.price_label}
-                          </span>
-                        )}
+                          {service.price_label && (
+                            <span className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-white text-blue-900 text-xs font-extrabold shadow-sm">
+                              {service.price_label}
+                            </span>
+                          )}
+                        </div>
 
-                        <div className="absolute -bottom-5 left-6 w-11 h-11 rounded-2xl bg-white border-2 border-blue-100 shadow-md flex items-center justify-center text-blue-800 group-hover:bg-blue-800 group-hover:text-white group-hover:border-transparent transition-all">
+                        <div className="absolute -bottom-5 left-6 z-20 w-12 h-12 rounded-2xl bg-white border-2 border-blue-100 shadow-lg flex items-center justify-center text-blue-800 group-hover:bg-blue-800 group-hover:text-white group-hover:border-transparent transition-all">
                           <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
                       </div>

@@ -9,3 +9,4 @@ out/
 .DS_Store
 *.log
 .denpedent-store.json
+.denpedent-store-v2.json

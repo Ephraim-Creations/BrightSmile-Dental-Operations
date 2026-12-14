@@ -21,12 +21,12 @@ const REDIS_URL =
   process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
 const REDIS_TOKEN =
   process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
-const REDIS_KEY = 'denpedent:dental:store:v1';
+const REDIS_KEY = 'denpedent:dental:store:v2';
 
 const LOCAL_FILE_PATH =
   process.env.VERCEL || process.platform !== 'win32'
-    ? '/tmp/denpedent-dental-store.json'
-    : path.join(process.cwd(), '.denpedent-store.json');
+    ? '/tmp/denpedent-dental-store-v2.json'
+    : path.join(process.cwd(), '.denpedent-store-v2.json');
 
 let memoryCache: StoreData | null = null;
 
@@ -43,8 +43,7 @@ function createSeedData(): StoreData {
       price_label: 'Walk-Ins Welcome',
       badge: 'Routine Care',
       icon_reference: 'Stethoscope',
-      image_url:
-        'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-checkup.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -56,8 +55,7 @@ function createSeedData(): StoreData {
       price_label: '30% OFF Whitening',
       badge: 'Special Offer',
       icon_reference: 'Sparkles',
-      image_url:
-        'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-cleaning.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -69,8 +67,7 @@ function createSeedData(): StoreData {
       price_label: 'From KSh 1,500',
       badge: 'Special Offer',
       icon_reference: 'ShieldCheck',
-      image_url:
-        'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-fillings.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -82,8 +79,7 @@ function createSeedData(): StoreData {
       price_label: 'From KSh 2,000 / tooth',
       badge: 'Popular',
       icon_reference: 'Smile',
-      image_url:
-        'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-replacement.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -95,8 +91,7 @@ function createSeedData(): StoreData {
       price_label: 'Silver 2,000 • Gold 3,000',
       badge: 'Quality & Durability',
       icon_reference: 'Crown',
-      image_url:
-        'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-crowns.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -108,8 +103,7 @@ function createSeedData(): StoreData {
       price_label: 'Up to 40% OFF Offer',
       badge: 'Smile Transformation',
       icon_reference: 'Award',
-      image_url:
-        'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-braces.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -121,8 +115,7 @@ function createSeedData(): StoreData {
       price_label: 'Pain-Managed Care',
       badge: 'Restorative',
       icon_reference: 'HeartHandshake',
-      image_url:
-        'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-root-canal.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -134,8 +127,7 @@ function createSeedData(): StoreData {
       price_label: 'Same-Day Relief',
       badge: 'Urgent Care',
       icon_reference: 'Clock',
-      image_url:
-        'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-emergency.jpg',
       is_active: 1,
       created_at: now,
     },
@@ -147,8 +139,7 @@ function createSeedData(): StoreData {
       price_label: 'Custom Fitted',
       badge: 'Cosmetic',
       icon_reference: 'Gem',
-      image_url:
-        'https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=800&q=80',
+      image_url: '/images/service-cosmetic.jpg',
       is_active: 1,
       created_at: now,
     },

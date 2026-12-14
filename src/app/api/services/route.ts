@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       image_url:
         image_url && String(image_url).trim()
           ? String(image_url).trim()
-          : 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
+          : '/images/service-checkup.jpg',
       is_active: is_active === undefined ? 1 : is_active ? 1 : 0,
       created_at: new Date().toISOString(),
     };
